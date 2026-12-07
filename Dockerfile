@@ -1,7 +1,7 @@
 # ==========================================
 # Stage 1: Build the React Application
 # ==========================================
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 
 # Set working directory
 WORKDIR /app
@@ -18,10 +18,12 @@ COPY . .
 # Register build-time variables required by Vite
 ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_ANON_KEY
+ARG VITE_GOOGLE_SHEETS_WEBHOOK
 
 # Set them as environment variables so the build process can access and bake them in
 ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
 ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
+ENV VITE_GOOGLE_SHEETS_WEBHOOK=$VITE_GOOGLE_SHEETS_WEBHOOK
 
 # Run the Vite production build
 RUN npm run build
