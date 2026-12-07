@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, Gift } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Gift, X } from 'lucide-react';
 import content from '../tier3-content/content.json';
 import SEO from '../components/SEO';
 
@@ -320,15 +320,6 @@ const SoftwareProductView = ({ spec }: { spec: SoftwareDetailSpec }) => {
       <div className="max-w-6xl mx-auto">
         {/* Clean Top Navigation Strip */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-[#11231E]/10">
-          <button
-            type="button"
-            onClick={() => navigate('/#products')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#11231E]/80 hover:text-[#0F7C6E] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Solutions
-          </button>
-
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#11231E] text-white text-sm font-semibold hover:bg-[#0F7C6E] transition-colors"
@@ -336,6 +327,15 @@ const SoftwareProductView = ({ spec }: { spec: SoftwareDetailSpec }) => {
             Request Demo
             <ArrowRight className="w-4 h-4" />
           </Link>
+
+          <button
+            type="button"
+            onClick={() => navigate('/#products')}
+            aria-label="Close and return to solutions"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#11231E]/15 text-[#11231E] hover:bg-[#11231E] hover:text-white transition-colors cursor-pointer shadow-xs"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Open Split Hero — Editorial Flow, No Outer Box */}

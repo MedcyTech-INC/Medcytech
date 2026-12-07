@@ -9,7 +9,7 @@ export interface TravelCardProps extends React.HTMLAttributes<HTMLDivElement> {
   logo?: React.ReactNode;
   title: string;
   location?: string;
-  overview: string;
+  overview?: string;
   price?: number;
   pricePeriod?: string;
   onBookNow?: () => void;
@@ -81,9 +81,11 @@ const TravelCard = React.forwardRef<HTMLDivElement, TravelCardProps>(
                 <p className="mt-1 text-sm text-white/80">{location}</p>
               ) : null}
             </div>
-            <p className="line-clamp-2 text-sm leading-relaxed text-white/85">
-              {overview}
-            </p>
+            {overview ? (
+              <p className="line-clamp-2 text-sm leading-relaxed text-white/85">
+                {overview}
+              </p>
+            ) : null}
           </div>
 
           {/* Bottom Action Bar (revealed on hover on desktop, visible on mobile) */}

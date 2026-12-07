@@ -169,6 +169,7 @@ const PARTNER_LOGOS: PartnerLogo[] = [
   { name: "VD Clinic", src: "/partners/vd_clinic_logo.png" },
   { name: "Surya Hospital", src: "/partners/surya_hospital_logo.png" },
   { name: "Sai Diagnostics", src: "/partners/sai_diagnostics_logo.png" },
+  { name: "SMS Diagnostics", src: "/partners/sms_diagnostics_logo.png" },
 ];
 
 const MARKET_CHALLENGES: MarketChallenge[] = [
@@ -785,9 +786,9 @@ const MEDCY_TEMPLATE_CSS = `
 .cnl-marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .cnl-track{display:flex;align-items:center;width:max-content;animation:cnl-marquee 42s linear infinite}
 .cnl-marquee:hover .cnl-track{animation-play-state:paused}
-.cnl-logo{display:flex;align-items:center;justify-content:center;height:56px;padding:0 36px;filter:grayscale(.35);opacity:.72;transition:filter .45s,opacity .45s,transform .45s var(--cnl-ease)}
-.cnl-logo:hover{filter:none;opacity:1;transform:translateY(-2px)}
-.cnl-logo-img{display:block;max-width:none;height:34px;width:auto;object-fit:contain}
+.cnl-logo{display:flex;align-items:center;justify-content:center;height:56px;padding:0 36px;filter:none;opacity:1;transition:transform .45s var(--cnl-ease)}
+.cnl-logo:hover{transform:translateY(-2px)}
+.cnl-logo-img{display:block;max-width:none;height:36px;width:auto;object-fit:contain;filter:saturate(1.12) contrast(1.05)}
 
 .cnl-sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:78px 24px 44px;max-width:1240px;margin:0 auto}
 .cnl-way{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:78px 24px 44px;text-align:center;max-width:1160px;margin:0 auto}
@@ -1856,11 +1857,6 @@ function IntelligenceCanvas({ tones, reduced }: { tones: string[]; reduced: bool
                   <span className="cnl-step-num">{String(k + 1).padStart(2, "0")}</span>
                   {st.title}
                 </button>
-                <div className="cnl-step-body">
-                  <div>
-                    <p>{st.text}</p>
-                  </div>
-                </div>
               </li>
             ))}
           </ol>
@@ -2010,13 +2006,12 @@ function WalkthroughPlayer({ tones, reduced }: { tones: string[]; reduced: boole
 
   return (
     <div className="cnl-call">
-      <div className="cnl-sec-head">
+      <div className="cnl-sec-head" style={{ maxWidth: 960 }}>
         <p className="cnl-kicker" data-reveal="">
           Sample Conversation Preview
         </p>
-        <h3 className="cnl-h2" data-reveal="">
-          <span>Helpful AI, with doctors</span>
-          <span>always in control.</span>
+        <h3 className="cnl-h2 lg:whitespace-nowrap" style={{ fontSize: "clamp(26px, 3.2vw, 42px)" }} data-reveal="">
+          Helpful AI, with doctors always in control.
         </h3>
         <div className="cnl-mode-tabs" role="group" aria-label="Sample conversation">
           {WALKTHROUGH_SCENARIOS.map((sc, k) => (
@@ -2630,7 +2625,7 @@ export default function MedcyTemplateLanding() {
               What We Do
             </p>
             <h2 className="cnl-h2" data-reveal="">
-              Two clear paths for your clinic or lab.
+              Two clear paths.
             </h2>
             <p className="cnl-sec-text" data-reveal="">
               Start with our healthcare AI software, or pair it with simple, low-cost digital growth services.
@@ -2682,7 +2677,6 @@ export default function MedcyTemplateLanding() {
                 imageUrl={prod.imageUrl}
                 imageAlt={prod.imageAlt}
                 title={prod.name}
-                overview={prod.summary}
                 actions={
                   <>
                     <Link
@@ -2820,9 +2814,6 @@ export default function MedcyTemplateLanding() {
             <h2 className="cnl-h2" data-reveal="">
               One intelligent core with built-in safety.
             </h2>
-            <p className="cnl-sec-text" data-reveal="">
-              Hover any step to see how every request flows safely from user input to action.
-            </p>
           </div>
 
           <div
@@ -3096,8 +3087,7 @@ export default function MedcyTemplateLanding() {
         <div className="cnl-foot-top">
           <div className="cnl-foot-brand">
             <span className="cnl-brand">
-              <img src="/lotus_icon_transparent.png" alt="MedcyTech" />
-              <span>MedcyTech</span>
+              <img src="/medcy_healthtech_nav_logo.png" alt="Medcy Health Tech" />
             </span>
             <p>
               Healthcare software, practical AI, and affordable digital services—built for clinics, hospitals, and
