@@ -1,16 +1,28 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 
-const AboutUsPage = ({ content }: { content: any }) => {
+interface FounderItem {
+    name: string;
+    image?: string;
+    cardImage?: string;
+}
+
+interface AboutContent {
+    founders?: {
+        items?: FounderItem[];
+    };
+}
+
+const AboutUsPage = ({ content }: { content: AboutContent }) => {
     const navigate = useNavigate();
     const founders = content?.founders?.items || [];
     const founder1 = founders[0];
     const founder2 = founders[1];
 
     return (
-        <main className="pt-20 sm:pt-22 pb-0 min-h-screen bg-[#CFE8E5] text-[#0f3d32] overflow-hidden">
+        <main className="pt-16 sm:pt-14 pb-12 min-h-screen bg-[#CFE8E5] text-[#0f3d32] overflow-hidden flex flex-col justify-center">
             <SEO 
                 title="About Us - Medcy Health Tech" 
                 description="Learn about Medcy Health Tech, our founders Dr. B. Sireesha Rani and Bhanu Prasad Bonu, and our vision to transform healthcare digital infrastructure." 
@@ -129,31 +141,6 @@ const AboutUsPage = ({ content }: { content: any }) => {
                         </div>
                     </motion.div>
 
-                </div>
-            </section>
-
-
-
-            {/* ─── CTA FOOTER BANNER ─── */}
-            <section className="w-full bg-gradient-to-r from-[#AEE0D9] via-[#C8EFE9] to-[#AEE0D9] text-[#0f3d32] mt-16 py-16 px-6 relative overflow-hidden border-y border-[#0f3d32]/15">
-                <div className="max-w-4xl mx-auto text-center space-y-5 relative z-10">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-[#0f3d32]/10 border border-[#0f3d32]/20 text-[#0f3d32] text-xs font-bold uppercase tracking-widest">
-                        Get Started
-                    </span>
-                    <h2 className="text-3xl md:text-4xl font-bold text-[#0f3d32]" style={{ fontFamily: "'Playfair Display', serif" }}>
-                        Ready to elevate your clinic's digital presence?
-                    </h2>
-                    <p className="text-[#0f3d32]/80 max-w-2xl mx-auto text-base sm:text-lg font-medium">
-                        Partner with Medcy Health Tech to streamline operations, enhance patient acquisition, and deliver seamless digital care.
-                    </p>
-                    <div className="pt-3 flex justify-center">
-                        <button
-                            onClick={() => navigate('/contact')}
-                            className="px-8 py-3.5 rounded-full bg-[#0f3d32] hover:bg-[#1294a7] text-white font-semibold text-base transition-all shadow-md flex items-center gap-2 cursor-pointer"
-                        >
-                            Book a Demo <ArrowRight size={18} />
-                        </button>
-                    </div>
                 </div>
             </section>
         </main>

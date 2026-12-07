@@ -1,21 +1,28 @@
 {
   "hero": {
-    "badge": "India's first AI-driven platform providing scale",
-    "title": "Your complete<br /> <span class=\"bg-gradient-to-r from-[#0f3d32] to-[#4ABFB0] bg-clip-text text-transparent font-medium\">Digital Health Solution</span>",
-    "subtitle": "One platform to grow, manage, and care — Digital Presence, Patient Experience, Admin, and Infrastructure Development.",
-    "ctaText": "Partner with us?",
-    "stats": [
+    "badge": "Healthcare Technology & AI Software",
+    "titleLead": "Building Intelligent",
+    "titleHighlight": "Software for Healthcare.",
+    "title": "Building Intelligent Software for Healthcare.",
+    "subtitle": "MedcyTech develops healthcare software and AI-enabled products designed to streamline patient journeys, clinic operations, diagnostic workflows, healthcare growth and workforce management.",
+    "ctaText": "Explore Our Products",
+    "secondaryCtaText": "Book a Demo",
+    "pillars": [
       {
-        "value": 20,
-        "label": "Clinics"
+        "name": "DFO & OP Desk",
+        "detail": "With Sakhi AI Companion"
       },
       {
-        "value": 40,
-        "label": "Doctors"
+        "name": "Field Sales Ops",
+        "detail": "With Sales Central Co-Pilot"
       },
       {
-        "value": 500,
-        "label": "Patients"
+        "name": "DLabs-LIMS",
+        "detail": "Diagnostic Lab Workflows"
+      },
+      {
+        "name": "Medcy HRMS",
+        "detail": "Workforce & Geo-Tagging"
       }
     ],
     "image": "/core_digital_network.png"

@@ -7,6 +7,21 @@
   --color-brand-emerald: #2a8a7a;
   --color-background: #CFE8E5;
   --color-foreground: #0f3d32;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #11231E;
+  --color-primary: #11231E;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #EDF5F2;
+  --color-secondary-foreground: #11231E;
+  --color-muted: #E4EFEA;
+  --color-muted-foreground: #526961;
+  --color-accent: #E4EFEA;
+  --color-accent-foreground: #11231E;
+  --color-destructive: #D96B43;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: rgba(17, 35, 30, 0.1);
+  --color-input: rgba(17, 35, 30, 0.14);
+  --color-ring: #0F7C6E;
   --font-hero: 'Inter Tight', sans-serif;
 }
 

@@ -1,26 +1,15 @@
-import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
-import MedcyIvfHero from './components/ui/medcy-ivf-hero';
-import ProblemsSolutions from './sections/ProblemsSolutions';
-import Partners from './sections/Partners';
+import MedcyTemplateLanding from './components/MedcyTemplateLanding';
 
-import CoreSolutions from './sections/CoreSolutions';
-// import Challenges from './sections/Challenges';
-import Offerings from './sections/Offerings';
-
-
-import WhyUs from './sections/WhyUs';
 import Contact from './pages/Contact';
-import Preloader from './components/Preloader';
-
 import ChallengesPage from './pages/ChallengesPage';
 import OfferingsPage from './pages/OfferingsPage';
 import WhyUsPage from './pages/WhyUsPage';
 import SolutionDetailsPage from './pages/SolutionDetailsPage';
 import AboutUsPage from './pages/AboutUsPage';
-
 
 import BackToTop from './components/BackToTop';
 import content from './tier3-content/content.json';
@@ -28,17 +17,10 @@ import SEO from './components/SEO';
 import Footer from './components/Footer';
 
 const HomePage = () => (
-  <main>
+  <>
     <SEO title="Home" description={content.hero.subtitle} />
-    <MedcyIvfHero content={content.hero} />
-    <ProblemsSolutions />
-    <CoreSolutions content={content.coreSolutions} />
-    <Partners />
-    {/* <Challenges content={content.challenges} /> */}
-    <Offerings />
-    <WhyUs content={content.whyUs} />
-    {/* <Founders content={content.founders} /> */}
-  </main>
+    <MedcyTemplateLanding />
+  </>
 );
 
 const ScrollToTop = () => {
@@ -66,30 +48,29 @@ const PageTransition = ({ children }: { children: React.ReactNode }) => {
 
 const AnimatedRoutes = () => {
   const location = useLocation();
-  const navType = useNavigationType();
 
   return (
-    <AnimatePresence 
-      mode="wait" 
+    <AnimatePresence
+      mode="wait"
       onExitComplete={() => {
-        if (navType === 'POP' || !window.location.hash) {
+        if (!window.location.hash) {
           window.scrollTo(0, 0);
         } else {
-          setTimeout(() => {
+          const scrollToTarget = (attempt = 0) => {
             const id = window.location.hash.substring(1);
             const element = document.getElementById(id);
             if (element) {
-              const navbarOffset = 20;
-              const elementPosition = element.getBoundingClientRect().top;
-              const offsetPosition = elementPosition + window.scrollY - navbarOffset;
-              window.scrollTo({ top: offsetPosition, behavior: 'auto' });
+              element.scrollIntoView({ behavior: 'auto', block: 'start' });
+            } else if (attempt < 15) {
+              setTimeout(() => scrollToTarget(attempt + 1), 30);
             }
-          }, 10);
+          };
+          setTimeout(() => scrollToTarget(0), 20);
         }
       }}
     >
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/challenges" element={<PageTransition><ChallengesPage content={content} /></PageTransition>} />
         <Route path="/offerings" element={<PageTransition><OfferingsPage content={content} /></PageTransition>} />
         <Route path="/about" element={<PageTransition><AboutUsPage content={content} /></PageTransition>} />
@@ -102,32 +83,46 @@ const AnimatedRoutes = () => {
   );
 };
 
-const App = () => {
-  const [loading, setLoading] = useState(true);
+const AppShell = () => {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+  const isAboutPage = location.pathname === '/about' || location.pathname === '/about-us';
+  const isSolutionPage = location.pathname.startsWith('/solutions/');
+  const hideChrome = isSolutionPage || isAboutPage;
+
+  if (isHome) {
+    return (
+      <>
+        <ScrollToTop />
+        <AnimatedRoutes />
+      </>
+    );
+  }
 
   return (
-    <>
-      {loading && <Preloader onComplete={() => setLoading(false)} />}
-      {!loading && (
-        <div className="min-h-screen bg-[#0f3d32] text-foreground font-sans selection:bg-[#0f3d32] selection:text-white transition-opacity duration-700 opacity-100 flex flex-col justify-between">
-          <Router>
-            <ScrollToTop />
-            {/* Background Mesh Overlay */}
-            <div className="fixed inset-0 bg-mesh pointer-events-none" />
+    <div className="min-h-screen bg-[#0f3d32] text-foreground font-sans selection:bg-[#0f3d32] selection:text-white transition-opacity duration-700 opacity-100 flex flex-col justify-between">
+      <ScrollToTop />
+      {/* Background Mesh Overlay */}
+      <div className="fixed inset-0 bg-mesh pointer-events-none" />
 
-            <Navbar />
-            <BackToTop />
+      {!hideChrome && <Navbar />}
+      <BackToTop />
 
-            <div className="flex-1 bg-[#CFE8E5]">
-              <AnimatedRoutes />
-            </div>
+      <div className="flex-1 bg-[#CFE8E5]">
+        <AnimatedRoutes />
+      </div>
 
-            <Footer />
-          </Router>
-        </div>
-      )}
-    </>
+      {!hideChrome && <Footer />}
+    </div>
   );
-}
+};
+
+const App = () => {
+  return (
+    <Router>
+      <AppShell />
+    </Router>
+  );
+};
 
 export default App;
