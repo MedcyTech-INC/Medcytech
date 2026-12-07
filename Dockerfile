@@ -9,8 +9,8 @@ WORKDIR /app
 # Copy package lock definitions
 COPY package*.json ./
 
-# Install dependencies cleanly
-RUN npm ci
+# Install dependencies (use ci when lockfile matches target OS, fallback cleanly on cross-platform optional peers)
+RUN npm ci || npm install --no-audit --no-fund
 
 # Copy full application codebase (obeying .dockerignore)
 COPY . .
